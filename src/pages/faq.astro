@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+
+const faqs = [
+	{
+		question: "Faut-il déjà être sportif·ve pour commencer ?",
+		reponse: "Non, pas du tout. Les programmes sont adaptés à ton niveau de départ, que tu débutes complètement ou que tu sois déjà confirmé·e.",
+	},
+	{
+		question: "Où se déroulent les séances ?",
+		reponse: "Au choix : dans ma structure, à ton domicile (dans le 92), ou en small group selon le format que tu préfères.",
+	},
+	{
+		question: "Combien de temps dure une séance ?",
+		reponse: "En général entre 45 minutes et 1h, selon le programme défini ensemble lors du premier échange.",
+	},
+	{
+		question: "Faut-il du matériel particulier ?",
+		reponse: "Non. Pour les séances en structure, tout le matériel nécessaire est fourni. Pour les séances à domicile, on adapte l'entraînement à ce que tu as déjà chez toi.",
+	},
+	{
+		question: "Le suivi nutrition est-il obligatoire ?",
+		reponse: "Non, c'est une option indépendante. Tu peux prendre uniquement le coaching sportif, ou l'associer à un suivi nutrition selon tes objectifs.",
+	},
+	{
+		question: "Peut-on annuler ou reporter une séance ?",
+		reponse: "Oui, en me prévenant suffisamment à l'avance. Les modalités précises sont définies ensemble au démarrage de l'accompagnement.",
+	},
+	{
+		question: "Comment réserver un premier échange ?",
+		reponse: "Via le formulaire de contact : décris ton objectif, ta disponibilité et le format qui t'intéresse, je te réponds rapidement pour organiser un premier bilan.",
+	},
+];
+---
+
+<Layout>
+	<Nav />
+
+	<main class="faq">
+		<h1>Questions fréquentes</h1>
+		<p class="intro">Tout ce qu'il faut savoir avant de démarrer. Une autre question ? Écris-moi directement.</p>
+
+		<div class="list">
+			{faqs.map((item) => (
+				<details class="item">
+					<summary>{item.question}</summary>
+					<p>{item.reponse}</p>
+				</details>
+			))}
+		</div>
+
+		<a href="/contact" class="btn-contact">
+			Poser ma question
+			<span class="arrow">→</span>
+		</a>
+	</main>
+</Layout>
+
+<style>
+	.faq {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 2rem 1.5rem 6rem;
+	}
+
+	h1 {
+		font-size: 2.2rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.intro {
+		color: #cfd8da;
+		font-size: 1.05rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.item {
+		background-color: rgba(97, 65, 60, 0.15);
+		border: 1px solid var(--color-copper);
+		border-radius: 12px;
+		padding: 1.1rem 1.4rem;
+	}
+
+	.item summary {
+		cursor: pointer;
+		font-weight: bold;
+		font-family: var(--font-heading);
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.item summary::after {
+		content: '+';
+		color: var(--color-burnt-orange);
+		font-size: 1.3rem;
+		margin-left: 1rem;
+	}
+
+	.item[open] summary::after {
+		content: '−';
+	}
+
+	.item p {
+		margin: 0.9rem 0 0;
+		color: #cfd8da;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.btn-contact {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.9rem 0.9rem 0.9rem 1.6rem;
+		background-color: var(--color-burnt-orange);
+		color: var(--color-black-pearl);
+		text-decoration: none;
+		border-radius: 999px;
+		font-weight: bold;
+		transition: background-color 0.2s ease;
+	}
+
+	.btn-contact .arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		background-color: var(--color-black-pearl);
+		color: white;
+		border-radius: 50%;
+	}
+
+	.btn-contact:hover {
+		background-color: var(--color-lust);
+		color: white;
+	}
+</style>
