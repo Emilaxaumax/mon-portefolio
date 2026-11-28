@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+
+const parcoursSportif = [
+	{ label: 'Hyrox Paris Grand Palais', detail: 'Podium Double Open Femme, 3ème — 1h03' },
+	{ label: '2x Marathons', detail: 'Record personnel : 3h37' },
+	{ label: '10 km', detail: 'Record personnel : 42 min' },
+	{ label: 'Tennis', detail: '11 ans de compétition, classement 15/1' },
+	{ label: 'Roland-Garros (2017)', detail: 'Ramasseuse de balles' },
+	{ label: 'Tennis handisport', detail: "Ramasseuse de balles, juge de ligne, puis formatrice" },
+];
+---
+
+<Layout>
+	<Nav />
+
+	<main class="about">
+		<h1>À propos</h1>
+
+		<p class="lead">
+			Diplômée d'une école de management (Bac+5) et athlète d'endurance, je me forme aujourd'hui au
+			<strong>BPJEPS APSF</strong> au CREPS Île-de-France, pour transformer ma vocation en métier.
+			Je réalise mon alternance chez Annette K (Paris 15e), où j'anime des cours collectifs.
+		</p>
+
+		<p>
+			Mon approche s'articule autour de l'encadrement en club et du suivi athlétique personnalisé,
+			en combinant rigueur méthodologique, bienveillance pédagogique et sens de la gestion de projet —
+			acquis au fil de mes premières expériences professionnelles dans le marketing digital.
+		</p>
+
+		<h2>Mon parcours sportif</h2>
+		<div class="cards">
+			{parcoursSportif.map((item) => (
+				<div class="card reveal">
+					<h4>{item.label}</h4>
+					<p>{item.detail}</p>
+				</div>
+			))}
+		</div>
+
+		<h2>Formation</h2>
+		<div class="timeline">
+			<div class="step">
+				<span class="tag">En cours</span>
+				<h4>BPJEPS APSF — CREPS Île-de-France (Châtenay-Malabry)</h4>
+				<p>Alternance chez Annette K (Paris 15e) : animation de cours collectifs.</p>
+			</div>
+			<div class="step">
+				<span class="tag">2019 – 2025</span>
+				<h4>Master Marketing Digital & Innovation — IÉSEG School of Management</h4>
+				<p>Mémoire de recherche : « L'impact du sponsoring sportif sur la performance des athlètes » (17/20)</p>
+			</div>
+		</div>
+
+		<a href="/contact" class="btn-contact">
+			Prendre contact
+			<span class="arrow">→</span>
+		</a>
+	</main>
+</Layout>
+
+<style>
+	.about {
+		max-width: 780px;
+		margin: 0 auto;
+		padding: 2rem 1.5rem 6rem;
+	}
+
+	h1 {
+		font-size: 2.2rem;
+		margin-bottom: 1.5rem;
+	}
+
+	h2 {
+		font-size: 1.4rem;
+		margin: 2.5rem 0 1.2rem;
+		color: var(--color-blue-lagoon);
+	}
+
+	.lead {
+		font-size: 1.15rem;
+		color: white;
+	}
+
+	p {
+		color: #cfd8da;
+		line-height: 1.6;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+	}
+
+	.card {
+		background-color: rgba(97, 65, 60, 0.15);
+		border: 1px solid var(--color-copper);
+		border-radius: 12px;
+		padding: 1.2rem;
+	}
+
+	.card h4 {
+		margin: 0 0 0.4rem;
+		color: var(--color-burnt-orange);
+		font-size: 1rem;
+	}
+
+	.card p {
+		margin: 0;
+		font-size: 0.9rem;
+	}
+
+	.timeline {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.step {
+		border-left: 2px solid var(--color-burnt-orange);
+		padding-left: 1.2rem;
+	}
+
+	.tag {
+		display: inline-block;
+		background-color: rgba(254, 126, 60, 0.15);
+		color: var(--color-burnt-orange);
+		font-size: 0.75rem;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 0.25rem 0.7rem;
+		border-radius: 999px;
+		margin-bottom: 0.5rem;
+	}
+
+	.step h4 {
+		margin: 0 0 0.3rem;
+		color: white;
+		font-size: 1.05rem;
+	}
+
+	.step p {
+		margin: 0;
+		font-size: 0.9rem;
+	}
+
+	.btn-contact {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 2.5rem;
+		padding: 0.9rem 0.9rem 0.9rem 1.6rem;
+		background-color: var(--color-burnt-orange);
+		color: var(--color-black-pearl);
+		text-decoration: none;
+		border-radius: 999px;
+		font-weight: bold;
+		transition: background-color 0.2s ease;
+	}
+
+	.btn-contact .arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		background-color: var(--color-black-pearl);
+		color: white;
+		border-radius: 50%;
+	}
+
+	.btn-contact:hover {
+		background-color: var(--color-lust);
+		color: white;
+	}
+
+	@media (max-width: 700px) {
+		.cards {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

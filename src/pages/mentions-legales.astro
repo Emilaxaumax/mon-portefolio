@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<Layout>
+	<Nav />
+
+	<main class="legal">
+		<h1>Mentions légales</h1>
+
+		<h2>Éditeur du site</h2>
+		<p>
+			[Ton nom ou nom commercial]<br />
+			[Statut : auto-entrepreneur / société — à compléter]<br />
+			[Numéro SIRET, une fois obtenu]<br />
+			[Adresse — ou mention "Adresse disponible sur demande" si tu préfères ne pas la publier]<br />
+			Email : e3.petit@gmail.com<br />
+			Téléphone : [ton numéro, si tu veux le publier]
+		</p>
+
+		<h2>Hébergement</h2>
+		<p>
+			Ce site est hébergé par Netlify, Inc.<br />
+			2325 3rd Street, Suite 296, San Francisco, California 94107, États-Unis
+		</p>
+
+		<h2>Données personnelles</h2>
+		<p>
+			Les informations transmises via le formulaire de contact (nom, email, téléphone, message)
+			sont utilisées uniquement pour répondre à ta demande. Elles ne sont ni revendues, ni partagées
+			avec des tiers. Conformément au RGPD, tu peux demander la suppression de tes données à tout
+			moment en écrivant à l'adresse email ci-dessus.
+		</p>
+
+		<h2>Propriété intellectuelle</h2>
+		<p>
+			L'ensemble des contenus de ce site (textes, images, logo) est la propriété de [ton nom], sauf
+			mention contraire. Toute reproduction sans autorisation est interdite.
+		</p>
+	</main>
+</Layout>
+
+<style>
+	.legal {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 2rem 1.5rem 6rem;
+	}
+
+	h1 {
+		font-size: 2.2rem;
+		margin-bottom: 1.5rem;
+	}
+
+	h2 {
+		font-size: 1.2rem;
+		color: var(--color-blue-lagoon);
+		margin: 2rem 0 0.8rem;
+	}
+
+	p {
+		color: #cfd8da;
+		line-height: 1.6;
+	}
+</style>
