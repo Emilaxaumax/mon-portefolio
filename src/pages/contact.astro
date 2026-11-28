@@ -11,16 +11,14 @@ import Nav from '../components/Nav.astro';
 		<p class="intro">Envie de démarrer un programme sur mesure ? Remplis ce formulaire, je te réponds rapidement.</p>
 
 		<form
-			name="contact"
 			method="POST"
-			data-netlify="true"
-			netlify-honeypot="bot-field"
-			action="/merci/"
+			action="https://formspree.io/f/myewadqv"
 			class="form"
 		>
-			<input type="hidden" name="form-name" value="contact" />
+			<input type="hidden" name="_next" value="https://mon-portefolio-0ua3.netlify.app/merci/" />
+			<input type="hidden" name="_subject" value="Nouvelle demande de contact - Site coaching" />
 			<p class="hidden-field">
-				<label>Ne pas remplir : <input name="bot-field" /></label>
+				<label>Ne pas remplir : <input name="_gotcha" /></label>
 			</p>
 
 			<div class="row">
