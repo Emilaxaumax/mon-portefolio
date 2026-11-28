@@ -1,11 +1,313 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Image } from 'astro:assets';
+import emiliePhoto from '../assets/emilie-coaching.jpg';
 ---
 
 <Layout>
-	<Welcome />
+	<header class="nav">
+		<span class="logo">Emilie Coach</span>
+		<nav class="links">
+			<a href="/">Accueil</a>
+			<a href="/#services">Services</a>
+			<a href="/contact">Contact</a>
+		</nav>
+		<a href="/contact" class="btn-small">Réserver un bilan</a>
+	</header>
+
+	<main class="hero">
+		<div class="hero-text">
+			<h1>
+				BOUGE<br />
+				PLUS FORT<br />
+				<span class="highlight">PLUS LOIN</span>
+			</h1>
+			<p>
+				Coaching sportif individuel, en présentiel ou en ligne.
+				Un programme sur mesure pour atteindre tes objectifs.
+			</p>
+			<a href="/contact" class="btn-contact">
+				Prendre contact
+				<span class="arrow">→</span>
+			</a>
+		</div>
+
+		<div class="hero-image">
+			<div class="glow"></div>
+			<Image src={emiliePhoto} alt="Emilie en séance de coaching sportif" width={720} height={960} />
+			<div class="badge">
+				<strong>100%</strong>
+				<span>Sur mesure</span>
+			</div>
+		</div>
+	</main>
+
+	<section id="services" class="services">
+		<h2>Mes services</h2>
+
+		<h3 class="group-title">Formats de coaching</h3>
+		<div class="cards">
+			<div class="card">
+				<span class="step">Format 01</span>
+				<h4>Coaching individuel en structure</h4>
+				<p>Séances en tête-à-tête dans mon espace de coaching.</p>
+			</div>
+			<div class="card">
+				<span class="step">Format 02</span>
+				<h4>Coaching individuel à domicile</h4>
+				<p>Je me déplace chez toi, dans le 92.</p>
+			</div>
+			<div class="card">
+				<span class="step">Format 03</span>
+				<h4>Small group</h4>
+				<p>Séances en petit groupe, pour s'entraîner à plusieurs.</p>
+			</div>
+		</div>
+
+		<h3 class="group-title">Accompagnement</h3>
+		<div class="cards">
+			<div class="card">
+				<span class="step">Accomp. 01</span>
+				<h4>Programmation en musculation</h4>
+				<p>Un plan d'entraînement structuré, adapté à ton niveau.</p>
+			</div>
+			<div class="card">
+				<span class="step">Accomp. 02</span>
+				<h4>Préparation pour un objectif</h4>
+				<p>Course, compétition, événement : un programme ciblé pour y arriver.</p>
+			</div>
+			<div class="card">
+				<span class="step">Accomp. 03</span>
+				<h4>Suivi nutrition</h4>
+				<p>Des conseils alimentaires adaptés à tes objectifs et ton quotidien.</p>
+			</div>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.5rem 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.logo {
+		font-weight: bold;
+		font-size: 1.1rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 2rem;
+	}
+
+	.links a {
+		color: #cfd8da;
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+
+	.links a:hover {
+		color: white;
+	}
+
+	.btn-small {
+		background-color: var(--color-burnt-orange);
+		color: var(--color-black-pearl);
+		padding: 0.5rem 1.1rem;
+		border-radius: 999px;
+		text-decoration: none;
+		font-weight: bold;
+		font-size: 0.9rem;
+	}
+
+	.hero {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 2rem 2rem 4rem;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.hero-text h1 {
+		font-size: 3.2rem;
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		margin: 0 0 1.5rem;
+		text-transform: uppercase;
+	}
+
+	.highlight {
+		color: var(--color-burnt-orange);
+	}
+
+	.hero-text p {
+		color: #cfd8da;
+		font-size: 1.1rem;
+		max-width: 420px;
+		margin-bottom: 2rem;
+	}
+
+	.btn-contact {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.9rem 0.9rem 0.9rem 1.6rem;
+		background-color: var(--color-burnt-orange);
+		color: var(--color-black-pearl);
+		text-decoration: none;
+		border-radius: 999px;
+		font-weight: bold;
+		transition: background-color 0.2s ease;
+	}
+
+	.btn-contact .arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		background-color: var(--color-black-pearl);
+		color: white;
+		border-radius: 50%;
+	}
+
+	.btn-contact:hover {
+		background-color: var(--color-lust);
+		color: white;
+	}
+
+	.hero-image {
+		position: relative;
+	}
+
+	.glow {
+		position: absolute;
+		top: -15%;
+		right: -15%;
+		width: 60%;
+		height: 60%;
+		background: radial-gradient(circle, var(--color-burnt-orange) 0%, var(--color-lust) 45%, transparent 75%);
+		filter: blur(60px);
+		opacity: 0.55;
+		z-index: 0;
+	}
+
+	.hero-image img {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		height: auto;
+		border-radius: 16px;
+		display: block;
+	}
+
+	.badge {
+		position: absolute;
+		z-index: 2;
+		bottom: 1.5rem;
+		left: 1.5rem;
+		background-color: rgba(26, 44, 48, 0.9);
+		border: 1px solid var(--color-copper);
+		border-radius: 10px;
+		padding: 0.75rem 1.25rem;
+		backdrop-filter: blur(4px);
+	}
+
+	.badge strong {
+		display: block;
+		color: var(--color-burnt-orange);
+		font-size: 1.3rem;
+	}
+
+	.badge span {
+		font-size: 0.8rem;
+		color: #cfd8da;
+	}
+
+	@media (max-width: 800px) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-text h1 {
+			font-size: 2.2rem;
+		}
+
+		.nav {
+			flex-wrap: wrap;
+			gap: 1rem;
+		}
+	}
+
+	.services {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 2rem 2rem 6rem;
+	}
+
+	.services h2 {
+		font-size: 2rem;
+		text-align: center;
+		margin-bottom: 2.5rem;
+	}
+
+	.group-title {
+		color: var(--color-blue-lagoon);
+		font-size: 1.1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		margin: 2.5rem 0 1rem;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+	}
+
+	.card {
+		background-color: rgba(97, 65, 60, 0.15);
+		border: 1px solid var(--color-copper);
+		border-radius: 12px;
+		padding: 1.5rem;
+	}
+
+	.step {
+		display: inline-block;
+		background-color: rgba(254, 126, 60, 0.15);
+		color: var(--color-burnt-orange);
+		font-size: 0.75rem;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 0.3rem 0.75rem;
+		border-radius: 999px;
+		margin-bottom: 0.9rem;
+	}
+
+	.card h4 {
+		margin: 0 0 0.5rem;
+		color: white;
+		font-size: 1.1rem;
+	}
+
+	.card p {
+		margin: 0;
+		color: #cfd8da;
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 800px) {
+		.cards {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
