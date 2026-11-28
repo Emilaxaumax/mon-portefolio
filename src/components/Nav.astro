@@ -1,0 +1,62 @@
+---
+---
+
+<header class="nav">
+	<a href="/" class="logo">Emilie Coach</a>
+	<nav class="links">
+		<a href="/">Accueil</a>
+		<a href="/#services">Services</a>
+		<a href="/contact">Contact</a>
+	</nav>
+	<a href="/contact" class="btn-small">Réserver un bilan</a>
+</header>
+
+<style>
+	.nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.5rem 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.logo {
+		font-weight: bold;
+		font-size: 1.1rem;
+		color: white;
+		text-decoration: none;
+	}
+
+	.links {
+		display: flex;
+		gap: 2rem;
+	}
+
+	.links a {
+		color: #cfd8da;
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+
+	.links a:hover {
+		color: white;
+	}
+
+	.btn-small {
+		background-color: var(--color-burnt-orange);
+		color: var(--color-black-pearl);
+		padding: 0.5rem 1.1rem;
+		border-radius: 999px;
+		text-decoration: none;
+		font-weight: bold;
+		font-size: 0.9rem;
+	}
+
+	@media (max-width: 800px) {
+		.nav {
+			flex-wrap: wrap;
+			gap: 1rem;
+		}
+	}
+</style>

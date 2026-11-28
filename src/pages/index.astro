@@ -1,19 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
 import { Image } from 'astro:assets';
 import emiliePhoto from '../assets/emilie-coaching.jpg';
 ---
 
 <Layout>
-	<header class="nav">
-		<span class="logo">Emilie Coach</span>
-		<nav class="links">
-			<a href="/">Accueil</a>
-			<a href="/#services">Services</a>
-			<a href="/contact">Contact</a>
-		</nav>
-		<a href="/contact" class="btn-small">Réserver un bilan</a>
-	</header>
+	<Nav />
 
 	<main class="hero">
 		<div class="hero-text">
@@ -86,45 +79,6 @@ import emiliePhoto from '../assets/emilie-coaching.jpg';
 </Layout>
 
 <style>
-	.nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 1.5rem 2rem;
-		max-width: 1200px;
-		margin: 0 auto;
-	}
-
-	.logo {
-		font-weight: bold;
-		font-size: 1.1rem;
-	}
-
-	.links {
-		display: flex;
-		gap: 2rem;
-	}
-
-	.links a {
-		color: #cfd8da;
-		text-decoration: none;
-		font-size: 0.95rem;
-	}
-
-	.links a:hover {
-		color: white;
-	}
-
-	.btn-small {
-		background-color: var(--color-burnt-orange);
-		color: var(--color-black-pearl);
-		padding: 0.5rem 1.1rem;
-		border-radius: 999px;
-		text-decoration: none;
-		font-weight: bold;
-		font-size: 0.9rem;
-	}
-
 	.hero {
 		max-width: 1200px;
 		margin: 0 auto;
@@ -239,11 +193,6 @@ import emiliePhoto from '../assets/emilie-coaching.jpg';
 
 		.hero-text h1 {
 			font-size: 2.2rem;
-		}
-
-		.nav {
-			flex-wrap: wrap;
-			gap: 1rem;
 		}
 	}
 
